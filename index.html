@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Pooja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Loading overlay shown briefly while the birthday experience prepares. -->
+  <div class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loader-ring"></div>
+    <p>Preparing Your Birthday Surprise...</p>
+  </div>
+
+  <!-- The audio file is intentionally a placeholder so it can be replaced later. -->
+  <audio id="birthdaySong" src="assets/happy-birthday.mp3" preload="auto"></audio>
+  <audio id="firecrackerSound" src="assets/freesound_community-fireworks-29629.mp3" preload="auto"></audio>
+
+  <!-- Canvas layers keep celebratory effects smooth and independent from layout. -->
+  <canvas id="confettiCanvas" class="effect-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworksCanvas" class="effect-canvas" aria-hidden="true"></canvas>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero section" id="landing">
+      <!-- Decorative background elements for the magical landing scene. -->
+      <div class="background-orbit" aria-hidden="true"></div>
+      <div class="floating-scene" aria-hidden="true">
+        <span class="balloon balloon-1"></span>
+        <span class="balloon balloon-2"></span>
+        <span class="balloon balloon-3"></span>
+        <span class="heart heart-1">♥</span>
+        <span class="heart heart-2">♥</span>
+        <span class="star star-1">✦</span>
+        <span class="star star-2">✧</span>
+        <span class="star star-3">✦</span>
+      </div>
+
+      <div class="hero-card glass-panel">
+        <p class="eyebrow">A magical little celebration</p>
+        <h1>Happy Birthday, Pooja ❤️</h1>
+        <p class="subtitle">Today is all about celebrating someone amazing.</p>
+        <button class="glow-button primary" id="openSurprise">
+          Open Your Birthday Surprise 🎁
+        </button>
+      </div>
+    </section>
+
+    <section class="celebration section" id="celebration">
+      <div class="celebration-grid">
+        <!-- Wishes are typed one by one from JavaScript. -->
+        <div class="wish-panel glass-panel">
+          <p class="eyebrow">Birthday wishes</p>
+          <h2>For your beautiful year ahead</h2>
+          <p class="typewriter" id="wishText" aria-live="polite"></p>
+          <div class="wish-dots" id="wishDots" aria-hidden="true"></div>
+        </div>
+
+        <!-- Cake is built with CSS so the candles can animate and be blown out. -->
+        <div class="cake-panel glass-panel">
+          <p class="eyebrow">Make a wish</p>
+          <div class="cake" id="birthdayCake" aria-label="Birthday cake with candles">
+            <div class="candles">
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+            </div>
+            <div class="cake-top">
+              <span class="sprinkle"></span>
+              <span class="sprinkle"></span>
+              <span class="sprinkle"></span>
+              <span class="sprinkle"></span>
+            </div>
+            <div class="cake-layer layer-one">
+              <span class="drip drip-1"></span>
+              <span class="drip drip-2"></span>
+              <span class="drip drip-3"></span>
+            </div>
+            <div class="cake-layer layer-two"></div>
+            <div class="cake-stand"></div>
+          </div>
+          <button class="glow-button" id="blowCandles">Blow the Candles 🎂</button>
+          <p class="wish-result" id="wishResult">Your wish is on its way ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale section" id="finale">
+      <div class="finale-panel glass-panel">
+        <p class="eyebrow">One more surprise</p>
+        <button class="glow-button primary" id="finalSurprise">Final Birthday Surprise ❤️</button>
+        <div class="final-message" id="finalMessage">
+          <h2>Happy Birthday Pooja</h2>
+          <p>May this year bring you endless happiness and success.</p>
+        </div>
+      </div>
+      <div class="rising-balloons" id="risingBalloons" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
